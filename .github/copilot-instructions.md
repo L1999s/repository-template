@@ -26,6 +26,13 @@ Use estas diretrizes junto com o pedido do usuário e as convenções específic
 - Execute os testes, verificações ou build mais relevantes e informe com precisão o que foi executado e quaisquer limitações.
 - Não afirme que algo foi verificado sem ter feito a verificação.
 
+## Testes contínuos
+
+- Todo repositório deve executar GitHub Actions em cada push e pull request, sem limitar a CI à branch principal.
+- A CI deve executar os testes automatizados reais do projeto e os comandos relevantes de lint, tipos e build; qualquer falha deve reprovar o workflow.
+- Não permita que um comando de testes inexistente ou zero testes descobertos passe silenciosamente. Repositórios sem código executável devem validar explicitamente documentação, metadados ou estrutura e identificar isso como verificação base, não como teste funcional do produto.
+- Ao adicionar código de produto, acrescente testes funcionais focados e ligue-os à CI. Mantenha workflow e README sincronizados com os comandos que podem ser executados localmente.
+
 ## Segurança e integrações
 
 - Proteja credenciais e dados privados. Nunca grave chaves em código, prompts, logs ou arquivos versionados.

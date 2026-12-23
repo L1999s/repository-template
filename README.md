@@ -31,7 +31,17 @@ Crie um repositório a partir do template no GitHub, ou use GitHub CLI (requer a
 gh repo create OWNER/REPO --template L1999s/repository-template --private --clone
 ```
 
-Depois, personalize este README e as instruções do Copilot para o projeto. Este template não contém uma aplicação para executar nem define comandos de teste ou build; adicione os comandos correspondentes quando escolher a stack e implementar o projeto. Nunca grave credenciais no código. Use variáveis de ambiente ou um gestor de segredos e documente apenas os nomes das variáveis e como obtê-las.
+Depois, personalize este README e as instruções do Copilot para o projeto. O template não contém uma aplicação para executar; a CI inicial valida o contrato da documentação. Adicione e torne obrigatórios os testes funcionais, lint, tipos e build da stack escolhida quando implementar o projeto. Nunca grave credenciais no código. Use variáveis de ambiente ou um gestor de segredos e documente apenas os nomes das variáveis e como obtê-las.
+
+## Testes e CI
+
+O workflow de GitHub Actions corre em cada push e pull request. Para executar localmente a verificação base do template:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Essa verificação assegura que o README tem descrição, funcionalidades, melhorias e Quick Start e que as instruções exigem CI. Não substitui testes funcionais: cada repositório criado a partir do template deve ampliar o workflow com os testes e comandos de build/lint da sua aplicação.
 
 ## Diretrizes de desenvolvimento
 
