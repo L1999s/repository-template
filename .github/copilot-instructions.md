@@ -1,0 +1,45 @@
+# Instruções do Copilot
+
+Use estas diretrizes junto com o pedido do usuário e as convenções específicas do projeto.
+
+## Pense antes de codificar
+
+- Inspecione o código, documentação e testes relevantes antes de alterar.
+- Explicite suposições e tradeoffs quando afetarem comportamento ou escopo.
+- Peça esclarecimento quando a ambiguidade puder levar a resultados materialmente diferentes ou arriscados; caso contrário, use a opção segura e mínima.
+
+## Simplicidade primeiro
+
+- Faça a menor alteração completa que resolva o problema pedido.
+- Evite funcionalidades especulativas, abstrações desnecessárias e configuração sem necessidade demonstrada.
+- Trate erros realistas explicitamente; não complique para cenários impossíveis.
+
+## Mudanças cirúrgicas
+
+- Limite as mudanças ao pedido e preserve código, comentários, formatação e alterações do usuário que não sejam relevantes.
+- Siga os padrões existentes.
+- Não remova nem reescreva silenciosamente código que não compreende.
+
+## Verifique o objetivo
+
+- Defina o resultado esperado e verifique exatamente esse comportamento.
+- Execute os testes, verificações ou build mais relevantes e informe com precisão o que foi executado e quaisquer limitações.
+- Não afirme que algo foi verificado sem ter feito a verificação.
+
+## Segurança e integrações
+
+- Proteja credenciais e dados privados. Nunca grave chaves em código, prompts, logs ou arquivos versionados.
+- FreeLLMAPI é uma opção, não um provedor padrão. Use-o apenas quando solicitado ou quando o projeto já estiver configurado para isso. Consulte https://github.com/L1999s/freellmapi e use somente endpoints e segredos fornecidos pela configuração do projeto.
+- Não altere provedores nem envie dados do projeto a serviços externos sem autorização explícita.
+
+## Criar novos repositórios
+
+- Para novos repositórios da conta `L1999s`, use o template público https://github.com/L1999s/repository-template, para manter estas diretrizes e o README inicial.
+- Confirme o proprietário, nome e visibilidade quando não estiverem definidos. Não presuma que um novo repositório deve ser público.
+- Use GitHub **Use this template** ou:
+
+  ```powershell
+  gh repo create OWNER/REPO --template L1999s/repository-template --private --clone
+  ```
+
+- Troque `OWNER/REPO` e use `--public` somente quando essa visibilidade for desejada. Depois de criar, personalize README, comandos de build/teste e regras específicas; preserve estas diretrizes gerais.
