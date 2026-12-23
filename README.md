@@ -1,36 +1,37 @@
-# [Nome do projeto]
+# Template de repositório
 
-> Este repositório foi criado a partir do template [`L1999s/repository-template`](https://github.com/L1999s/repository-template). Substitua as instruções entre colchetes e remova esta nota ao iniciar o projeto.
+Template para equipas e programadores que vão iniciar um repositório e querem instruções de desenvolvimento consistentes para GitHub Copilot.
 
 ## Sobre
 
-[Explique o problema que o projeto resolve, para quem e qual é o resultado esperado.]
+O template fornece uma base de documentação e configuração do Copilot para novos projetos. Não inclui uma aplicação ou uma stack de execução: quem o utiliza escolhe e adiciona esses elementos no repositório criado.
 
 ## Escopo
 
-- **Inclui:** [responsabilidades principais]
-- **Não inclui:** [limites importantes, se houver]
-- **Estado:** [planejado | em desenvolvimento | mantido]
+- **Inclui:** perfil ECC 2.2.3 para Copilot, agentes, skills, prompts reutilizáveis, instruções e configuração de prompts para VS Code.
+- **Não inclui:** código de aplicação, runtime, dependências ou comandos de build/teste para projetos derivados.
+- **Estado:** template utilizável para criar novos repositórios.
 
-## Requisitos
+## Funcionalidades incluídas
 
-- [Runtime, ferramenta ou serviço necessário]
+- Instruções base para orientar alterações focadas, seguras e verificáveis.
+- Recursos do perfil ECC em `.github/`, incluindo agentes, skills e prompts reutilizáveis.
+- Integração dos prompts com VS Code através de `.vscode/settings.json`.
+- Orientações para personalizar o repositório derivado sem expor credenciais.
 
-## Configuração e execução
+## Últimas melhorias
 
-1. [Pré-requisitos e instalação]
-2. [Configuração local]
-3. [Comando para executar]
+O perfil completo do ECC 2.2.3 e os prompts reutilizáveis foram incorporados ao template. O estado local da instalação do ECC não é versionado.
 
-Nunca grave credenciais no código. Use variáveis de ambiente ou o gerenciador de segredos apropriado e documente apenas os nomes das variáveis e como obtê-las.
+## Início rápido
 
-## Verificação
+Crie um repositório a partir do template no GitHub, ou use GitHub CLI (requer autenticação e os valores escolhidos para proprietário e nome):
 
-- **Testes:** `[comando de teste]`
-- **Lint/format:** `[comando de lint ou formatação]`
-- **Build:** `[comando de build, se aplicável]`
+```powershell
+gh repo create OWNER/REPO --template L1999s/repository-template --private --clone
+```
 
-Atualize os comandos acima para corresponder às ferramentas reais do projeto.
+Depois, personalize este README e as instruções do Copilot para o projeto. Este template não contém uma aplicação para executar nem define comandos de teste ou build; adicione os comandos correspondentes quando escolher a stack e implementar o projeto. Nunca grave credenciais no código. Use variáveis de ambiente ou um gestor de segredos e documente apenas os nomes das variáveis e como obtê-las.
 
 ## Diretrizes de desenvolvimento
 
@@ -54,8 +55,8 @@ O perfil Copilot do ECC não instala hooks. O arquivo `.github/ecc-install-state
 gh repo create OWNER/REPO --template L1999s/repository-template --private --clone
 ```
 
-Troque `OWNER/REPO` pelos valores escolhidos. Use `--public` em vez de `--private` somente quando o repositório deva ser público. Depois, personalize este README e os comandos de configuração e verificação; mantenha as diretrizes do Copilot e acrescente apenas regras específicas do novo projeto.
+Troque `OWNER/REPO` pelos valores escolhidos. Use `--public` em vez de `--private` somente quando o repositório deva ser público. Depois, personalize este README e as instruções; mantenha as diretrizes do Copilot e acrescente apenas regras específicas do novo projeto.
 
 ## Licença
 
-[Defina a licença do projeto antes de publicar ou distribuir o código.]
+Este template não escolhe uma licença para o projeto derivado. Defina e documente a licença desse projeto antes de publicar ou distribuir o código.
