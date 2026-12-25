@@ -39,6 +39,23 @@ Use estas diretrizes junto com o pedido do usuário e as convenções específic
 - FreeLLMAPI é uma opção, não um provedor padrão. Use-o apenas quando solicitado ou quando o projeto já estiver configurado para isso. Consulte https://github.com/L1999s/freellmapi e use somente endpoints e segredos fornecidos pela configuração do projeto.
 - Não altere provedores nem envie dados do projeto a serviços externos sem autorização explícita.
 
+## Proteção opcional de artefactos com BLA
+
+- BLA (`bla-agents`) é opcional e só pode ser usado para software próprio ou para o qual exista autorização explícita de modificação e distribuição. Consulta a documentação e o aviso legal da versão oficial antes de usar; não o uses para analisar ou impedir a análise de software de terceiros.
+- Depois de existir um artefacto de release, começa por `npx -y bla-agents@3.13.1 harden <pasta-de-release> --dry-run`. Usa uma versão explícita e uma pasta de saída gerada; não apontes para a raiz do repositório, que pode conter `.env`, chaves ou outros segredos ignorados pelo Git. O dry-run apenas mostra candidatos e não protege nem valida funcionalidade.
+- Não acrescentes dependências BLA, passos de CI nem hardening automático de releases sem pedido do proprietário do projeto. Antes de publicar artefactos protegidos, revê candidatos, exclusões, avisos e aumento de tamanho; verifica-os com BLA e executa os testes reais do produto numa cópia de staging. Só promove a saída depois de confirmação explícita.
+- BLA não é encriptação nem garante segredo. Credenciais, chaves privadas e segredos valiosos devem permanecer em servidores ou gestores de segredos, nunca em código distribuído ao cliente.
+- Proteções anti-inspeção em runtime ficam desativadas por omissão. O proprietário desta conta pediu-as como preferência para futuros artefactos próprios, mas não são ativadas por documentação ou dry-run. Para cada produto/release, avalia o impacto em depuração e monitorização legítimas e confirma o comportamento com testes antes de ativar.
+- O BLA CLI requer Node.js `^22.23.4` ou `>=24.0.0`; isso é requisito da ferramenta e não altera automaticamente a versão de Node suportada pela aplicação.
+
+## Graphify e grafos de conhecimento
+
+- O Graphify é opcional e serve para navegação arquitetural; o grafo não é fonte de verdade. Usa um grafo existente apenas como índice e confirma as conclusões no código atual e nos testes.
+- Só gera ou atualiza um grafo quando o utilizador o pedir. Limita a análise à pasta necessária e revê os ficheiros detetados antes da extração semântica. Exclui `.env`, credenciais, dados privados de utilizadores/dispositivos, caches de build e outros repositórios.
+- A extração AST de código é local. A extração semântica de documentos, PDFs ou imagens pode enviar conteúdo para o modelo de IA configurado; exige autorização explícita para esses dados.
+- Trata `graphify-out/`, caches, relatórios e páginas wiki como derivados e potencialmente sensíveis. Não os incluas no Git nem os publiques sem pedido explícito e revisão do conteúdo.
+- Não acrescentes dependências, hooks, watchers, servidores MCP ou geração automática de grafos na CI sem pedido explícito.
+
 ## Criar novos repositórios
 
 - Para novos repositórios da conta `L1999s`, use o template público https://github.com/L1999s/repository-template, para manter estas diretrizes e o README inicial.

@@ -19,6 +19,25 @@ class RepositoryContractTests(unittest.TestCase):
         self.assertIn("push", instructions)
         self.assertIn("pull request", instructions)
 
+    def test_bla_guidance_requires_scoped_dry_run_and_release_verification(self):
+        instructions = (ROOT / ".github" / "copilot-instructions.md").read_text(encoding="utf-8-sig").casefold()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8-sig").casefold()
+        self.assertIn("proteção opcional de artefactos com bla", instructions)
+        self.assertIn("--dry-run", instructions)
+        self.assertIn("não apontes para a raiz do repositório", instructions)
+        self.assertIn("desativadas por omissão", instructions)
+        self.assertIn("bla-agents", readme)
+        self.assertIn("staging", readme)
+
+    def test_graphify_guidance_requires_scope_and_semantic_data_consent(self):
+        instructions = (ROOT / ".github" / "copilot-instructions.md").read_text(encoding="utf-8-sig").casefold()
+        readme = (ROOT / "README.md").read_text(encoding="utf-8-sig").casefold()
+        self.assertIn("graphify e grafos de conhecimento", instructions)
+        self.assertIn("exige autorização explícita", instructions)
+        self.assertIn("não os incluas no git nem os publiques", instructions)
+        self.assertIn("graphify-labs/graphify", readme)
+        self.assertIn("quando o utilizador o pedir", readme)
+
 
 if __name__ == "__main__":
     unittest.main()
